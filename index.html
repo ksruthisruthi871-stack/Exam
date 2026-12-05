@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering Package Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🍽️ Catering Package Management</h1>
+        <p>Manage your catering packages easily</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2 id="formTitle">Add New Package</h2>
+
+            <form id="packageForm">
+
+                <input type="hidden" id="packageid">
+
+                <div class="form-group">
+                    <label for="packagename">Package Name</label>
+                    <input type="text" id="packagename"
+                           placeholder="Enter package name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodcategory">Food Category</label>
+                    <select id="foodcategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Vegetarian">Vegetarian</option>
+                        <option value="Non-Vegetarian">Non-Vegetarian</option>
+                        <option value="Both">Both</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mealtype">Meal Type</label>
+                    <select id="mealtype" required>
+                        <option value="">Select Meal Type</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Snacks">Snacks</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priceperperson">Price Per Person (₹)</label>
+                    <input type="number" id="priceperperson"
+                           min="0.01" step="0.01"
+                           placeholder="Enter price" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="minimumguests">Minimum Guests</label>
+                    <input type="number" id="minimumguests"
+                           min="1" placeholder="Minimum guests" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="maximumguests">Maximum Guests</label>
+                    <input type="number" id="maximumguests"
+                           min="1" placeholder="Maximum guests" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="packagedescription">Package Description</label>
+                    <textarea id="packagedescription"
+                              placeholder="Enter package description"
+                              required></textarea>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" id="saveBtn">Add Package</button>
+                    <button type="button" id="clearBtn" class="clear-btn">
+                        Clear
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="list-section">
+            <div class="list-heading">
+                <h2>Available Packages</h2>
+                <button type="button" id="refreshBtn" class="refresh-btn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <p id="message"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Package Name</th>
+                            <th>Food Category</th>
+                            <th>Meal Type</th>
+                            <th>Price / Person</th>
+                            <th>Guests</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="packageTable">
+                        <tr>
+                            <td colspan="8">Loading packages...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Catering Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
